@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Our Private Island</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Blbqeynr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJB65iF0.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- Cinematic velvet Welcome Curtain (starts ocean + piano lullaby on click!) -->
+    <div id="welcomeVeil" class="welcome-veil hidden">
+      <div class="welcome-card">
+        <div class="note-badge">New Year 2027 ✦ Just For You</div>
+        <h1 class="welcome-title">Our Private Island</h1>
+        <p class="welcome-sub">Made with love for you, Loviieee — golden sunsets, sunflowers, starlit dinners, floating lanterns, and fireworks across our own paradise.</p>
+        <button id="enterIslandBtn" class="enter-btn">Enter Our Island ♡</button>
+        <div class="welcome-hint">Plays &ldquo;Until I Found You&rdquo; with gentle ocean waves ♪</div>
+      </div>
+    </div>
+
+    <!-- Subtle romantic toast banner -->
+    <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <div class="loader-title">Our Private Island</div>
+        <div class="loader-sub">Sculpting shoreline &amp; sky…</div>
+        <div class="loader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- Subtle top title + live midnight countdown pill -->
+    <div class="hud top-left-stack">
+      <header class="title-badge" id="titleBadge">
+        <span class="title-main">Our Private Island</span>
+        <span class="title-dot">·</span>
+        <span class="title-sub">New Year 2027</span>
+      </header>
+      <div class="countdown-pill" id="countdownPill">
+        <span id="countdownText">Countdown to 2027…</span>
+        <button id="celebrateBtn" class="mini-pill" title="Preview 5-second Midnight Celebration">Celebrate ✨</button>
+      </div>
+      <div class="emotions-pill" id="emotionsBar" aria-label="Couple emotions">
+        <button data-emo="happy" class="emo-btn active" title="Happy smile">😊</button>
+        <button data-emo="love" class="emo-btn" title="In love with hearts">😍</button>
+        <button data-emo="wave" class="emo-btn" title="Wave together">👋</button>
+        <button data-emo="hug" class="emo-btn" title="Warm hug together">🤗</button>
+        <button data-emo="celebrate" class="emo-btn" title="Cheer & celebrate">🎉</button>
+      </div>
+    </div>
+
+    <!-- Top-right quick toggles -->
+    <div class="hud top-actions">
+      <button id="hubBtn" class="pill-btn" aria-label="Open Explore Hub" title="Open Explore Hub (H)">
+        <span class="icon">🧭</span>
+        <span class="hide-sm">Hub</span>
+      </button>
+      <button id="modeBtn" class="pill-btn" aria-label="Walk Together Hand in Hand" aria-pressed="false" title="Walk together hand-in-hand (E)">
+        <span class="icon">👫</span>
+        <span id="modeLabel">Walk</span>
+      </button>
+      <button id="lanternsBtn" class="pill-btn" aria-label="Toggle Floating Sky Lanterns" aria-pressed="false" title="Release floating sky lanterns (L)">
+        <span class="icon">🏮</span>
+        <span class="hide-sm">Lanterns</span>
+      </button>
+      <button id="lapseBtn" class="pill-btn" aria-label="Toggle Day to Night Time Lapse" aria-pressed="false" title="Toggle continuous Day-to-Night Time Lapse (T)">
+        <span class="icon">⏱</span>
+        <span class="hide-sm">Time Lapse</span>
+      </button>
+      <button id="fireworksBtn" class="pill-btn" aria-label="Toggle New Year Fireworks" aria-pressed="false" title="Launch New Year Fireworks (F)">
+        <span class="icon">✨</span>
+        <span class="hide-sm">Fireworks</span>
+      </button>
+      <button id="audioBtn" class="pill-btn" aria-label="Toggle Ambient Sound" aria-pressed="false" title="Toggle &quot;Until I Found You&quot; &amp; Ocean Audio (M)">
+        <span class="icon" id="audioIcon">🔇</span>
+      </button>
+    </div>
+
+    <!-- Subtle hover tooltip for interactive 3D spots -->
+    <div id="hoverTip" class="hover-tip hidden" role="status" aria-live="polite"></div>
+
+    <!-- Active Experience / Ride exit banner (Cruise / Ferris / Rowboat / Love Swing / Benches / Dinner / Tour!) -->
+    <div id="rideBanner" class="hud ride-banner hidden">
+      <span id="rideLabel">Riding…</span>
+      <button id="ridePushBtn" class="mini-pill hidden" title="Give the swing a joyful push!">Push Higher ✨</button>
+      <button id="rideToastBtn" class="mini-pill hidden" title="Clink champagne glasses!">Toast Again 🥂</button>
+      <button id="rideCloseBtn" class="mini-pill" title="Close third-person view">3rd Person</button>
+      <button id="rideOverviewBtn" class="mini-pill" title="Wide overview following your ride">Overview</button>
+      <button id="exitRideBtn" class="mini-pill">Exit (Esc)</button>
+    </div>
+
+    <!-- Contextual Proximity Action Pill (shows automatically when walking near Sunset Bench or Love Swing!) -->
+    <button id="proximityPrompt" class="hud proximity-pill hidden" type="button" aria-live="polite">
+      <span id="proximityIcon">🌅</span>
+      <span id="proximityText">Sit &amp; Enjoy the Sunset Together</span>
+      <kbd>Enter</kbd>
+    </button>
+
+    <!-- Walk-mode controls hint -->
+    <div id="walkHint" class="hud walk-hint hidden">
+      <span>Move mouse to look around</span>
+      <span class="sep">·</span>
+      <span>WASD / Arrows to walk</span>
+      <span class="sep">·</span>
+      <span>Shift to jog</span>
+      <span class="sep">·</span>
+      <span>E for overview</span>
+    </div>
+
+    <!-- Bottom floating dock: Mood & Viewpoints -->
+    <nav class="hud bottom-dock">
+      <div class="dock-group" id="moodGroup" aria-label="Time of Day">
+        <button data-mood="golden" class="chip">Golden Hour</button>
+        <button data-mood="sunset" class="chip active">Sunset</button>
+        <button data-mood="twilight" class="chip">Blue Hour</button>
+        <button data-mood="night" class="chip">Starry Night</button>
+      </div>
+      <div class="dock-divider"></div>
+      <div class="dock-group" id="viewGroup" aria-label="Viewpoints">
+        <button data-view="hero" class="chip">Lagoon</button>
+        <button data-view="clockTower" class="chip">Clocktower</button>
+        <button data-view="cruise" class="chip">Cruise</button>
+        <button data-view="sunsetPlain" class="chip">Plain</button>
+        <button data-view="villa" class="chip">Villa</button>
+        <button data-view="ferris" class="chip">Ferris</button>
+        <button data-view="dinner" class="chip">Dinner</button>
+        <button data-view="photos" class="chip">Photos</button>
+        <button data-view="sunflowers" class="chip">Sunflowers</button>
+        <button data-view="pier" class="chip">Pier</button>
+        <button data-view="overlook" class="chip">Overlook</button>
+        <button data-view="aerial" class="chip">Aerial</button>
+      </div>
+    </nav>
+
+    <!-- Accessible Explore Hub Modal -->
+    <div id="hubModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+      <div class="photo-card hub-card">
+        <button id="hubClose" class="photo-close" aria-label="Close Hub">×</button>
+        <div class="note-badge">All Features &amp; Experiences</div>
+        <div id="hubTitle" class="photo-card-title">Explore Our Island</div>
+        <div class="hub-grid">
+          <div class="hub-section">
+            <div class="hub-sec-title">Interactive Experiences</div>
+            <button id="hubMakeWish" class="hub-action">⭐ Make a Wish (Heart Fireworks!)</button>
+            <button id="hubSitBench" class="hub-action">🌅 Sit on the Sunset Bench</button>
+            <button id="hubLoveSwing" class="hub-action">🌸 Swing on the Love Swing</button>
+            <button id="hubVisitClock" class="hub-action">🕰 Visit Clocktower &amp; Heart</button>
+            <button id="hubStartTour" class="hub-action">🎥 Start Cinematic Drone Tour</button>
+            <button id="hubToggleMusic" class="hub-action">🎵 Pause "Until I Found You"</button>
+            <button id="hubRideCruise" class="hub-action">🚢 Cruise Yacht Ride</button>
+            <button id="hubRideFerris" class="hub-action">🎡 Ride the Ferris Wheel</button>
+            <button id="hubSailBoat" class="hub-action">🚣 Sail the Rowboat</button>
+            <button id="hubToastDinner" class="hub-action">🥂 Sit for Candlelit Dinner</button>
+            <button id="hubCampfireBench" class="hub-action">🔥 Sit by the Campfire</button>
+            <button id="hubOverlookBench" class="hub-action">🏔 Sit at Overlook Bench</button>
+            <button id="hubTulipGarden" class="hub-action">🌷 Tulip Garden Bench (Plain 2)</button>
+            <button id="hubRelaxVilla" class="hub-action">🏖 Relax at Overwater Villa</button>
+            <button id="hubBoostFire" class="hub-action">🔥 Stoke / Soften Campfire</button>
+            <button id="hubCelebrate" class="hub-action">🎆 Play Midnight Celebration</button>
+          </div>
+          <div class="hub-section">
+            <div class="hub-sec-title">Our Memories &amp; Letters</div>
+            <button id="hubEditHeartPhotos" class="hub-action">💝 View 12 Heart Photos</button>
+            <button id="hubEditPhotos" class="hub-action">📷 View 4 Beach Polaroids</button>
+            <button id="hubNote0" class="hub-action">🍾 Bottle 1 · Lagoon Shore</button>
+            <button id="hubNote1" class="hub-action">🍾 Bottle 2 · Dinner Beach</button>
+            <button id="hubNote2" class="hub-action">🍾 Bottle 3 · Pier Tip</button>
+            <button id="hubNote3" class="hub-action">🍾 Bottle 4 · Sunflowers</button>
+            <button id="hubNote4" class="hub-action">🍾 Bottle 5 · Overlook</button>
+            <button id="hubEditLetter" class="hub-action">💌 Read Love Letter</button>
+          </div>
+        </div>
+        <div class="hub-keys">
+          <span><strong>Shortcuts:</strong></span>
+          <span><code>E</code> Walk</span>
+          <span><code>H</code> Hub</span>
+          <span><code>L</code> Lanterns</span>
+          <span><code>T</code> Time Lapse</span>
+          <span><code>F</code> Fireworks</span>
+          <span><code>M</code> Sound</span>
+          <span><code>P</code> Tour</span>
+          <span><code>G</code> Wish</span>
+          <span><code>V</code> Hide UI</span>
+          <span><code>Esc</code> Close / Exit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message in a Bottle Modal (Permanent Read-Only!) -->
+    <div id="noteModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+      <div class="photo-card note-card">
+        <button id="noteClose" class="photo-close" aria-label="Close">×</button>
+        <div class="note-badge" id="notePlace">Lagoon Shoreline</div>
+        <div id="noteTitle" class="photo-card-title">My Favorite Place</div>
+        <p id="noteBody" class="note-body"></p>
+      </div>
+    </div>
+
+    <!-- Midnight Countdown Splash Overlay -->
+    <div id="countdownOverlay" class="countdown-overlay hidden">
+      <div id="countdownBig" class="countdown-big">5</div>
+      <div class="countdown-sub">Get ready, Loviieee…</div>
+    </div>
+
+    <!-- New Year 2027 Love Letter Card (Permanent Read-Only!) -->
+    <div id="letterModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+      <div class="photo-card letter-card">
+        <button id="letterClose" class="photo-close" aria-label="Close">×</button>
+        <div class="note-badge">Happy New Year 2027 ✦</div>
+        <div id="letterHeading" class="letter-title">Dear Loviieee,</div>
+        <p id="letterBody" class="letter-body">
+          If I could give you a whole island just for the two of us, it would look just like this—golden sunsets, sunflowers smiling in the breeze, a Ferris wheel glowing by the ocean, candlelit dinners under the stars, and fireworks lighting up the sky for you. Thank you for being my favorite person in every season. Here is to 2027 and every year after, hand in hand. ♡
+        </p>
+        <div id="letterSign" class="letter-sign">— Always yours</div>
+      </div>
+    </div>
+
+    <!-- Read-Only Memory Gallery Lightbox (Heart Tower 12 + Beach Polaroids 4) -->
+    <div id="photoModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+      <div class="photo-card photo-modal-wide">
+        <button id="photoClose" class="photo-close" aria-label="Close">×</button>
+        <div class="photo-card-head">
+          <div id="photoModalTitle" class="photo-card-title">Our Memories</div>
+          <div id="photoModalSub" class="photo-card-sub">12 framed memories forming our Clocktower Heart Wreath ♡</div>
+        </div>
+        <div class="photo-collection-switch" id="photoCollectionSwitch">
+          <button data-collection="heart" class="chip active">💝 Heart Tower (12)</button>
+          <button data-collection="beach" class="chip">📷 Beach Polaroids (4)</button>
+        </div>
+        <div class="photo-tabs" id="photoTabs"></div>
+        <div class="photo-preview-wrap photo-lightbox-frame">
+          <img id="photoPreview" alt="Our memory" class="photo-preview" />
+        </div>
+        <div class="photo-nav-row">
+          <button id="photoPrevBtn" class="pill-btn" type="button" aria-label="Previous photo">‹ Prev</button>
+          <div id="photoCaptionDisplay" class="photo-lightbox-cap">Our Beginning</div>
+          <button id="photoNextBtn" class="pill-btn" type="button" aria-label="Next photo">Next ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch joystick for mobile walk mode -->
+    <div id="joystick" class="joystick hidden">
+      <div id="joyKnob" class="joystick-knob"></div>
+    </div>
+
+  </body>
+</html>
